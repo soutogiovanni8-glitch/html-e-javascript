@@ -1,0 +1,59 @@
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Local Storage Puro</title>
+</head>
+<body>
+
+    <h1>salvar dados no Navegador</h1>
+    
+    <label for="campoTexto">digite algo:</label>
+    <br>
+    
+    <input type="text" id="campoTexto">
+    
+    <br><br>
+    
+    <button onclick="salvar()">salvar dados </button>
+  
+    <button onclick="carregar()">carregar dados</button>
+    
+    <button onclick="limpar()">Deletar banco de dados </button>
+
+    <p id="status"></p>
+
+<script>
+ const dadoEntrada = document.getElementById('campoTexto');
+        
+ const status = document.getElementById('status');
+
+// Salvar Dados na chave "meuDado"
+ function salvar() {
+    const valor = dadoEntrada.value;
+     localStorage.setItem('meuDado', valor);
+     status.innerText = "informação salva mi lord";
+        }
+
+// Recarrega o dado da chave "meuDado" e coloca no lugar de dadoEntrada
+ function carregar() {
+    const salvo = localStorage.getItem('meuDado');
+   if (salvo) {
+       dadoEntrada.value = salvo;
+       status.innerText = "recuperamos o seu dado";
+    } 
+
+   else {
+     status.innerText = "nada encontrado no banco de dados";
+   }
+     }
+
+// Remove apenas a chave "meuDado"
+  function limpar() {
+    localStorage.removeItem('meuDado');
+    dadoEntrada.value = "";
+    status.innerText = "banco de dados limpo";
+  }
+</script>
+
+</body>
+</html>
